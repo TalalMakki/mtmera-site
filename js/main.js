@@ -203,55 +203,48 @@
     window.addEventListener('resize', resize);
   }
 
-  /* ---------------- GSAP scroll reveals ---------------- */
-  if (window.gsap && !reduceMotion) {
+  /* ---------------- Scroll reveals ----------------
+     Lightweight IntersectionObserver + CSS transition. Elements start
+     revealing ~25% of a screen BEFORE they scroll into view, so fast
+     scrolling on phones never lands on empty space. Once revealed, the
+     data-reveal attribute is dropped so the element's own styles
+     (hover transforms etc.) take over. */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealDone = function (el) {
+      el.removeAttribute('data-reveal');
+      el.classList.remove('reveal-in');
+      el.style.transitionDelay = '';
+    };
+    var revealIo = new IntersectionObserver(function (entries) {
+      var batch = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        revealIo.unobserve(el);
+        el.style.transitionDelay = Math.min(batch, 3) * 60 + 'ms';
+        batch++;
+        el.classList.add('reveal-in');
+        setTimeout(function () { revealDone(el); }, 700);
+      });
+    }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
+    html.classList.add('reveal-ready');
+    revealEls.forEach(function (el) { revealIo.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.removeAttribute('data-reveal'); });
+  }
+
+  /* Process-track progress line (scrubbed with scroll) */
+  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
     gsap.registerPlugin(ScrollTrigger);
-
-    document.querySelectorAll('[data-reveal]').forEach(function (el) {
-      gsap.fromTo(el,
-        { opacity: 0, y: 26 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true }
-        }
-      );
-    });
-
-    gsap.utils.toArray('.services-grid, .why-grid').forEach(function (grid) {
-      gsap.fromTo(grid.children,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.09,
-          scrollTrigger: { trigger: grid, start: 'top 85%' }
-        }
-      );
-    });
-
-    gsap.fromTo('.process-grid .process-step',
-      { opacity: 0, y: 24 },
-      {
-        opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.12,
-        scrollTrigger: { trigger: '.process-track', start: 'top 82%' }
-      }
-    );
-
     var fill = document.getElementById('processFill');
     if (fill) {
       gsap.to(fill, {
         width: '100%', ease: 'none',
         scrollTrigger: { trigger: '.process-track', start: 'top 70%', end: 'bottom 70%', scrub: 0.6 }
       });
+      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
     }
-
-    gsap.fromTo('.hero h1', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.1 });
-
-    /* Recalculate trigger positions once images/fonts finish loading and
-       shift the layout, so reveals fire at the right scroll position. */
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  } else {
-    document.querySelectorAll('[data-reveal]').forEach(function (el) {
-      el.style.opacity = '1';
-    });
   }
 
   /* ---------------- Contact form (WhatsApp handoff) ---------------- */
