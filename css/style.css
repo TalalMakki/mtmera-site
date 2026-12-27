@@ -1573,6 +1573,7 @@ div.client-row:hover{ background:none; }
 .consent-bar a{ text-decoration:underline; }
 .consent-actions{ display:flex; gap:10px; }
 .consent-actions .btn{ flex:1; padding:10px 16px; font-size:14px; }
+.footer-bottom > a[href="privacy.html"]{ margin-inline-end:64px; } /* clears the fixed back-to-top button */
 .privacy-body{ max-width:720px; margin-inline:auto; }
 .privacy-body h2{ font-size:20px; margin:32px 0 8px; }
 .privacy-body p{ color:var(--text-muted); line-height:1.8; margin:0; }
