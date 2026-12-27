@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){
+  var t = localStorage.getItem('mtmera-theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  /* Apply the saved language before first paint so RTL layout (and the
+     off-canvas menu position) doesn't flip, and animate, after load. */
+  if (localStorage.getItem('mtmera-lang') === 'ar') {
+    document.documentElement.setAttribute('lang', 'ar');
+    document.documentElement.setAttribute('dir', 'rtl');
+  }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTMERA — Privacy</title>
+<meta name="description" content="How mtmera.com uses analytics and advertising cookies and handles the details you send us.">
+<meta name="mtmera:title-ar" content="MTMERA — الخصوصية">
+<meta name="mtmera:desc-ar" content="كيف يستخدم موقع mtmera.com ملفات تعريف الارتباط للتحليلات والإعلانات، وكيف نتعامل مع البيانات التي ترسلها لنا.">
+<link rel="canonical" href="https://mtmera.com/privacy.html">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-lang="en">Skip to content</a>
+<a class="skip-link" href="#main" data-lang="ar">تخطَّ إلى المحتوى</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="MTMERA home">
+      <img class="brand-mark" src="assets/logo-icon.png" alt="MTMERA logo">
+      <span class="brand-word">
+        <b>MTM<em>ERA</em></b>
+        <span data-lang="en">Software · Cloud · Hosting</span>
+        <span data-lang="ar">برمجيات · سحابة · استضافة</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="services.html"><span data-lang="en">Services</span><span data-lang="ar">خدماتنا</span></a>
+      <a href="saas.html"><span data-lang="en">SaaS</span><span data-lang="ar">SaaS</span></a>
+      <a href="solutions.html"><span data-lang="en">Solutions</span><span data-lang="ar">الحلول</span></a>
+      <a href="our-work.html"><span data-lang="en">Our Work</span><span data-lang="ar">أعمالنا</span></a>
+      <a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="ar">الأسعار</span></a>
+      <a href="about.html"><span data-lang="en">About</span><span data-lang="ar">من نحن</span></a>
+      <a href="index.html#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل معنا</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="index.html#contact" class="btn btn-primary nav-cta">
+        <span data-lang="en">Get Started</span><span data-lang="ar">ابدأ الآن</span>
+      </a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Change language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-lang="en">AR</span>
+        <span data-lang="ar">EN</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-scrim" id="navScrim"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <a href="services.html"><span data-lang="en">Services</span><span data-lang="ar">خدماتنا</span></a>
+  <a href="saas.html"><span data-lang="en">SaaS</span><span data-lang="ar">SaaS</span></a>
+  <a href="solutions.html"><span data-lang="en">Solutions</span><span data-lang="ar">الحلول</span></a>
+  <a href="our-work.html"><span data-lang="en">Our Work</span><span data-lang="ar">أعمالنا</span></a>
+  <a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="ar">الأسعار</span></a>
+  <a href="about.html"><span data-lang="en">About</span><span data-lang="ar">من نحن</span></a>
+  <a href="index.html#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل معنا</span></a>
+  <a href="index.html#contact" class="mobile-nav-cta"><span data-lang="en">Get Started</span><span data-lang="ar">ابدأ الآن</span></a>
+</nav>
+
+<main id="main">
+
+<section class="section-pad page-hero">
+  <div class="container">
+    <div class="privacy-body">
+      <h1 class="section-title"><span data-lang="en">Privacy</span><span data-lang="ar">الخصوصية</span></h1>
+      <p><span data-lang="en">Last updated: 27 December 2026</span><span data-lang="ar">آخر تحديث: 27 ديسمبر 2026</span></p>
+      <h2><span data-lang="en">Analytics</span><span data-lang="ar">التحليلات</span></h2>
+      <p><span data-lang="en">If you accept, we use Google Analytics to count visits and see which pages and buttons people use. It sets cookies in your browser, and Google processes data such as your device type, approximate location and the page you came from. If you decline, Google Analytics is not loaded.</span><span data-lang="ar">إذا وافقت، نستخدم Google Analytics لمعرفة عدد الزيارات والصفحات والأزرار المستخدمة. يحفظ ملفات تعريف ارتباط في متصفحك، وتعالج Google بيانات مثل نوع جهازك وموقعك التقريبي والصفحة التي جئت منها. إذا رفضت، فلن يُحمَّل Google Analytics.</span></p>
+      <h2><span data-lang="en">Advertising</span><span data-lang="ar">الإعلانات</span></h2>
+      <p><span data-lang="en">If you accept, we also use Meta Pixel. It tells Meta which pages you visited and whether you tapped a WhatsApp or sign-up button, and Meta may link this to your Facebook or Instagram account. We use it to measure our ads and show them to people who visited the site. If you decline, Meta Pixel is not loaded.</span><span data-lang="ar">إذا وافقت، نستخدم أيضًا Meta Pixel. يخبر Meta بالصفحات التي زرتها وما إذا ضغطت زر واتساب أو التسجيل، وقد تربط Meta ذلك بحسابك على فيسبوك أو إنستغرام. نستخدمه لقياس إعلاناتنا وعرضها على من زاروا الموقع. إذا رفضت، فلن يُحمَّل Meta Pixel.</span></p>
+      <h2><span data-lang="en">Contact form</span><span data-lang="ar">نموذج التواصل</span></h2>
+      <p><span data-lang="en">The form opens WhatsApp with your details filled in. Nothing reaches us until you press send there. We do not send your name, email or message to Google Analytics or Meta Pixel.</span><span data-lang="ar">يفتح النموذج واتساب وفيه بياناتك جاهزة، ولا يصلنا شيء حتى تضغط إرسال هناك. لا نرسل اسمك أو بريدك أو رسالتك إلى Google Analytics أو Meta Pixel.</span></p>
+      <h2><span data-lang="en">Saved in your browser</span><span data-lang="ar">ما يُحفظ في متصفحك</span></h2>
+      <p><span data-lang="en">We store your language, light or dark theme and cookie choice in your browser so the site remembers them.</span><span data-lang="ar">نحفظ اللغة والمظهر الفاتح أو الداكن واختيارك لملفات تعريف الارتباط في متصفحك ليتذكرها الموقع.</span></p>
+      <h2><span data-lang="en">Questions</span><span data-lang="ar">أسئلة</span></h2>
+      <p><span data-lang="en">Email info@mtmera.com to ask about your data or request its deletion.</span><span data-lang="ar">راسلنا على info@mtmera.com للسؤال عن بياناتك أو طلب حذفها.</span></p>
+      <button type="button" class="btn btn-ghost" data-consent-open><span data-lang="en">Change cookie choice</span><span data-lang="ar">تغيير اختيار ملفات تعريف الارتباط</span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand" aria-label="MTMERA">
+        <img class="brand-mark" src="assets/logo-icon.png" alt="MTMERA">
+        <span class="brand-word"><b style="color:#fff">MTM<em>ERA</em></b></span>
+      </a>
+      <p><span data-lang="en">A software and hosting company. We build websites, custom systems and our own SaaS products.</span>
+      <span data-lang="ar">شركة برمجيات واستضافة، نبني المواقع والأنظمة المخصصة ومنتجاتنا الخاصة من SaaS.</span></p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61593811865238" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.5-1.1 1.2-1.1H17V2.3C16.500 2.200 15.500 2.100 14.500 2.100c-2.700 0-4.400 1.600-4.400 4.500v1.900H7.200v3.600h2.900V22H14v-9.900h2.700l.5-3.600z"/></svg></a>
+        <a href="https://www.instagram.com/mtmera_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.300"/><path d="M17.300 6.700h.01"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5><span data-lang="en">Company</span><span data-lang="ar">الشركة</span></h5>
+      <ul>
+        <li><a href="about.html"><span data-lang="en">About Us</span><span data-lang="ar">من نحن</span></a></li>
+        <li><a href="our-work.html"><span data-lang="en">Our Work</span><span data-lang="ar">أعمالنا</span></a></li>
+        <li><a href="pricing.html"><span data-lang="en">Pricing</span><span data-lang="ar">الأسعار</span></a></li>
+        <li><a href="index.html#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل معنا</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5><span data-lang="en">Services &amp; SaaS</span><span data-lang="ar">الخدمات و SaaS</span></h5>
+      <ul>
+        <li><a href="services.html"><span data-lang="en">Software Development</span><span data-lang="ar">تطوير البرمجيات</span></a></li>
+        <li><a href="services.html"><span data-lang="en">Web &amp; E-Commerce</span><span data-lang="ar">مواقع ومتاجر إلكترونية</span></a></li>
+        <li><a href="services.html"><span data-lang="en">Cloud &amp; Hosting</span><span data-lang="ar">السحابة والاستضافة</span></a></li>
+        <li><a href="video-production.html"><span data-lang="en">Video Production</span><span data-lang="ar">إنتاج الفيديو</span></a></li>
+        <li><a href="saas.html"><span data-lang="en">MTMERA SaaS</span><span data-lang="ar">MTMERA SaaS</span></a></li>
+        <li><a href="mtmera-business.html">MTMERA Business</a></li>
+        <li><a href="industrial-alerts.html">MTMERA Industrial Alerts</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5><span data-lang="en">Contact</span><span data-lang="ar">التواصل</span></h5>
+      <ul>
+        <li><a href="mailto:info@mtmera.com?subject=Inquiry%20from%20mtmera.com&amp;body=Hi%20MTMERA%20team%2C%0D%0A%0D%0A">info@mtmera.com</a></li>
+        <li><a href="tel:+201142006128" dir="ltr">+20 114 200 6128</a></li>
+        <li><a href="https://wa.me/201142006128" target="_blank" rel="noopener"><span data-lang="en">WhatsApp</span><span data-lang="ar">واتساب</span></a></li>
+        <li><a href="index.html#contact"><span data-lang="en">Send a Message</span><span data-lang="ar">أرسل رسالة</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>
+      <span data-lang="en">© 2026 MTMERA. All rights reserved.</span>
+      <span data-lang="ar">© 2026 MTMERA. جميع الحقوق محفوظة.</span>
+    </span>
+    <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="ar">الخصوصية</span></a>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/consent.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

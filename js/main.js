@@ -311,6 +311,7 @@
 
       var waText = encodeURIComponent(lines.join('\n'));
       window.open('https://wa.me/201142006128?text=' + waText, '_blank', 'noopener');
+      if (window.mtmeraTrack) window.mtmeraTrack('whatsapp_click', { source: 'contact_form' });
 
       formSuccess.classList.add('show');
       setTimeout(function () { formSuccess.classList.remove('show'); }, 6000);
@@ -330,6 +331,7 @@
         : 'Hi, I\'d like to know more about the ' + label + '.';
       var text = btn.hasAttribute('data-inquire') ? inquireText : subscribeText;
       window.open('https://wa.me/201142006128?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      if (window.mtmeraTrack) window.mtmeraTrack('whatsapp_click', { source: 'package', item: btn.getAttribute('data-package-en') });
     });
   });
 
@@ -338,6 +340,7 @@
     btn.addEventListener('click', function () {
       var text = isAr() ? btn.getAttribute('data-wa-ar') : btn.getAttribute('data-wa-en');
       window.open('https://wa.me/201142006128?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      if (window.mtmeraTrack) window.mtmeraTrack('whatsapp_click', { source: 'quote_button' });
     });
   });
 

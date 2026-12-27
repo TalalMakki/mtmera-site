@@ -1051,9 +1051,9 @@ html[dir="rtl"] .marquee-track{ animation-direction: reverse; }
   display:flex; flex-wrap:wrap; gap: var(--space-4); align-items:center; justify-content:space-between;
   font-size:13px; color: rgba(255,255,255,.45);
 }
-.footer-social{ display:flex; gap:10px; margin-inline-end: 56px; } /* clears the fixed back-to-top button */
+.footer-social{ display:flex; gap:10px; margin-top: var(--space-5); }
 .footer-social a{
-  width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
   transition: all var(--dur-base);
 }
@@ -1557,3 +1557,23 @@ div.client-row:hover{ background:none; }
   .client-link{ padding-inline-start: calc(96px + var(--space-3)); }
   .client-badge{ margin-inline-start: calc(96px + var(--space-3)); }
 }
+
+/* =========================================================
+   Analytics consent bar & privacy page
+   ========================================================= */
+.consent-bar{
+  position:fixed; inset-block-end:16px; inset-inline-start:16px; z-index:90;
+  width:min(420px, calc(100vw - 32px)); padding:16px 18px;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--border-strong); border-radius:var(--radius-sm);
+  box-shadow:0 8px 28px hsl(var(--shadow-color) / .18);
+}
+.consent-bar[hidden]{ display:none; }
+.consent-bar p{ margin:0 0 12px; font-size:14px; line-height:1.6; }
+.consent-bar a{ text-decoration:underline; }
+.consent-actions{ display:flex; gap:10px; }
+.consent-actions .btn{ flex:1; padding:10px 16px; font-size:14px; }
+.privacy-body{ max-width:720px; margin-inline:auto; }
+.privacy-body h2{ font-size:20px; margin:32px 0 8px; }
+.privacy-body p{ color:var(--text-muted); line-height:1.8; margin:0; }
+.privacy-body .btn{ margin-top:20px; }
